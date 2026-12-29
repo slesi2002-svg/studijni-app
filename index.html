@@ -23,11 +23,13 @@
   button { cursor:pointer; touch-action:manipulation; }
   input { -webkit-appearance:none; appearance:none; border-radius:0; }
   .app { max-width:480px; min-height:100dvh; margin:0 auto; display:flex; flex-direction:column; }
-  header { background:var(--blue); color:#fff; padding:calc(16px + env(safe-area-inset-top)) 20px 16px; display:flex; align-items:center; gap:12px; min-height:72px; }
+  header { background:var(--blue); color:#fff; position:sticky; top:0; z-index:1; padding:calc(36px + env(safe-area-inset-top)) 20px 20px; display:flex; align-items:center; gap:12px; min-height:72px; }
   header h1 { font-size:20px; line-height:1.25; margin:0; flex:1; }
   header button { background:var(--dark); border-radius:6px; padding:8px 14px; font-size:14px; min-height:44px; }
   header button:hover, header button:focus-visible { background:#fff; color:var(--ink); }
   main { flex:1; padding:24px 20px calc(24px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; }
+  main > section { margin:auto 0; }
+  main > #s-login { margin:0; }
   h2 { font-size:18px; margin:0 0 12px; }
   p { margin:0 0 16px; }
 
@@ -84,10 +86,10 @@
           <b>Osobní údaje</b><span>Jméno, obor, kontakt</span></button>
         <button class="tile" data-go="schedule" type="button">
           <svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM84,184a12,12,0,1,1,12-12A12,12,0,0,1,84,184Zm44,0a12,12,0,1,1,12-12A12,12,0,0,1,128,184Zm0-40a12,12,0,1,1,12-12A12,12,0,0,1,128,144Zm44,40a12,12,0,1,1,12-12A12,12,0,0,1,172,184Zm0-40a12,12,0,1,1,12-12A12,12,0,0,1,172,144Zm36-64H48V48H72v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24Z"/></svg>
-          <b>Rozvrh</b><span>Pondělí a středa</span></button>
+          <b>Rozvrh</b><span>Pondělí až pátek</span></button>
         <button class="tile" data-go="subjects" type="button">
           <svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M200,204.5V232a8,8,0,0,1-16,0V204.5a63.67,63.67,0,0,0-35.38-57.25l-48.4-24.19A79.58,79.58,0,0,1,56,51.5V24a8,8,0,0,1,16,0V51.5a63.67,63.67,0,0,0,35.38,57.25l48.4,24.19A79.58,79.58,0,0,1,200,204.5ZM163.18,192H83.91a8,8,0,0,1-8-8.53A8.18,8.18,0,0,1,84.18,176H149.7a4,4,0,0,0,2.75-6.9,48.24,48.24,0,0,0-11-7.53L94.8,138.23a4,4,0,0,0-4.08.3A79.51,79.51,0,0,0,56,204.5v27.23A8.17,8.17,0,0,0,63.47,240,8,8,0,0,0,72,232V216h92a4,4,0,0,0,4-4v-7.5a48.76,48.76,0,0,0-.9-9.32A4,4,0,0,0,163.18,192ZM191.47,16A8.17,8.17,0,0,0,184,24.27V40H92a4,4,0,0,0-4,4v7.5a48.76,48.76,0,0,0,.9,9.32A4,4,0,0,0,92.82,64h79a8.18,8.18,0,0,1,8.25,7.47,8,8,0,0,1-8,8.53H106.3a4,4,0,0,0-2.75,6.9,48.24,48.24,0,0,0,11,7.53l46.67,23.34a4,4,0,0,0,4.08-.3A79.51,79.51,0,0,0,200,51.5V24A8,8,0,0,0,191.47,16Z"/></svg>
-          <b>Předměty</b><span>4 předměty</span></button>
+          <b>Předměty</b><span>12 předmětů</span></button>
         <button class="tile" data-go="tasks" type="button">
           <svg aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M232,216a8,8,0,0,1-8,8H32a8,8,0,0,1,0-16H181.25A72,72,0,0,0,144,80.46V136a16,16,0,0,1-16,16H80a16,16,0,0,1-16-16V32A16,16,0,0,1,80,16h48a16,16,0,0,1,16,16V64.37A88.05,88.05,0,0,1,203.94,208H224A8,8,0,0,1,232,216Zm-96-32a8,8,0,0,0,0-16H72a8,8,0,0,0,0,16Z"/></svg>
           <b>Úkoly</b><span>3 úkoly</span></button>
@@ -107,13 +109,19 @@
 
     <section id="s-schedule" hidden>
       <h2>Pondělí</h2>
-      <ul><li><span>8:00–9:30</span><span>Obecná chemie</span></li><li><span>10:00–11:30</span><span>Matematika</span></li></ul>
+      <ul><li><span>8:00–9:30</span><span>Obecná chemie</span></li><li><span>10:00–11:30</span><span>Matematika</span></li><li><span>13:00–14:30</span><span>Biologie buňky</span></li><li><span>15:00–16:30</span><span>Angličtina</span></li></ul>
+      <h2>Úterý</h2>
+      <ul><li><span>9:00–10:30</span><span>Organická chemie</span></li><li><span>11:00–12:30</span><span>Základy genetiky</span></li><li><span>14:00–15:30</span><span>Fyzika</span></li></ul>
       <h2>Středa</h2>
-      <ul><li><span>9:00–12:00</span><span>Laboratorní cvičení</span></li><li><span>13:00–14:30</span><span>Biologie buňky</span></li></ul>
+      <ul><li><span>8:00–12:00</span><span>Laboratorní cvičení</span></li><li><span>13:00–14:30</span><span>Biologie buňky</span></li><li><span>15:00–16:30</span><span>Biochemie</span></li></ul>
+      <h2>Čtvrtek</h2>
+      <ul><li><span>8:00–9:30</span><span>Molekulární biologie</span></li><li><span>10:00–11:30</span><span>Organická chemie</span></li><li><span>12:30–14:00</span><span>Matematika</span></li><li><span>14:30–16:00</span><span>Mikrobiologie</span></li></ul>
+      <h2>Pátek</h2>
+      <ul><li><span>8:00–9:30</span><span>Biochemie</span></li><li><span>10:00–11:30</span><span>Základy genetiky</span></li><li><span>12:00–13:30</span><span>Seminář z chemie</span></li></ul>
     </section>
 
     <section id="s-subjects" hidden>
-      <ul><li><span>Chemie</span><span>Obecná chemie</span></li><li><span>Biologie</span><span>Biologie buňky</span></li><li><span>Genetika</span><span>Základy genetiky</span></li><li><span>Laboratoř</span><span>Laboratorní cvičení</span></li></ul>
+      <ul><li><span>Chemie</span><span>Obecná chemie</span></li><li><span>Chemie</span><span>Organická chemie</span></li><li><span>Chemie</span><span>Biochemie</span></li><li><span>Chemie</span><span>Seminář z chemie</span></li><li><span>Biologie</span><span>Biologie buňky</span></li><li><span>Biologie</span><span>Molekulární biologie</span></li><li><span>Biologie</span><span>Mikrobiologie</span></li><li><span>Genetika</span><span>Základy genetiky</span></li><li><span>Laboratoř</span><span>Laboratorní cvičení</span></li><li><span>Ostatní</span><span>Matematika</span></li><li><span>Ostatní</span><span>Fyzika</span></li><li><span>Ostatní</span><span>Angličtina</span></li></ul>
     </section>
 
     <section id="s-tasks" hidden>
