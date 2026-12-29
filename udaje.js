@@ -1,8 +1,8 @@
 window.VYCHOZI_UDAJE = {
   name: 'Alexander Burian',
-  born: '2006-08-15',
+  born: '15. 8. 2006',
   field: 'Molekulární biologie',
   year: '2.',
-  mail: 'alexander.burian@example.com',
-  tel: '+420 123 456 789'
+  mail: 'alexander.burian@seznam.cz',
+  tel: '+420 725 346 419'
 };
